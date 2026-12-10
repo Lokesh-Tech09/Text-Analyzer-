@@ -26,3 +26,7 @@ data/cache/
 results/*
 !results/.gitkeep
 !results/*.md
+my_passages.txt
+CLAUDE.md
+.claude/
+Prompt.md

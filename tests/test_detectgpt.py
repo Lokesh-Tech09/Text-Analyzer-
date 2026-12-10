@@ -5,6 +5,7 @@ tests check the plumbing (masking, parsing, scoring maths), not model quality.
 """
 import math
 import random
+import re
 from types import SimpleNamespace
 
 import numpy as np
@@ -127,3 +128,37 @@ def test_perturbation_discrepancy_all_nan_returns_nan(monkeypatch):
     monkeypatch.setattr(dg, "perturb_passage", lambda t, *a, **k: ["x"])
     monkeypatch.setattr(dg, "log_prob", lambda t, *a, **k: float("nan"))
     assert math.isnan(dg.perturbation_discrepancy("orig", None, None, None, None))
+
+
+# ---------------------------------------------------------------- known bugs
+# Strict xfail: when a bug is fixed, the test XPASSes, pytest fails the run,
+# and you remove the marker.
+LONG_TEXT = " ".join(f"w{i}" for i in range(200))
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_mask_spans_keeps_unmasked_words_in_order(seed):
+    random.seed(seed)
+    masked, n = dg.mask_spans(LONG_TEXT)
+    kept = [w for w in masked.split() if not w.startswith("<extra_id_")]
+    assert len(kept) == 200 - n * dg.SPAN_LENGTH
+    it = iter(LONG_TEXT.split())
+    assert all(w in it for w in kept)  # subsequence of the original
+
+
+@pytest.mark.xfail(strict=True, reason="Known bug: spans can touch, giving '<extra_id_0> <extra_id_1>'")
+def test_mask_spans_no_adjacent_sentinels():
+    for seed in range(50):
+        random.seed(seed)
+        masked, _ = dg.mask_spans(LONG_TEXT)
+        assert not re.search(r"<extra_id_\d+> <extra_id_\d+>", masked), f"seed={seed}"
+
+
+@pytest.mark.xfail(strict=True, reason="Known off-by-one: last span start (n_words - span_length) is never chosen")
+def test_mask_spans_last_word_can_be_masked():
+    for seed in range(200):
+        random.seed(seed)
+        masked, _ = dg.mask_spans("a b c d e", mask_rate=0.5, span_length=2)
+        if not masked.endswith(" e"):
+            return
+    pytest.fail("last word was never masked in 200 tries")
