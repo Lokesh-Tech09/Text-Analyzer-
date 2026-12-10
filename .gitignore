@@ -11,3 +11,11 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+# Results and raw data (keep out of git; see CLAUDE.md)
+results/
+*.csv
+my_passages.txt
+# AI assistant files
+CLAUDE.md
+.claude/
+Prompt.md
