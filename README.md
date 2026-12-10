@@ -36,6 +36,19 @@ python -m detector.detectgpt
 
 It runs on a laptop CPU (slowly) or a free Colab GPU (fast). To try larger models, change `SOURCE_MODEL_NAME` / `MASK_FILL_MODEL_NAME` at the top of `detector/detectgpt.py` (for example `gpt2-medium`, `t5-base`).
 
+## Project layout
+
+```
+detector/   scoring methods (detectgpt.py today; Fast-DetectGPT, Binoculars next)
+data/       dataset loaders (no raw data in git)
+eval/       metrics, benchmark runner, plots
+app/        CLI and Gradio demo (planned)
+tests/      fast unit tests, no model downloads
+results/    generated outputs (git-ignored)
+```
+
+Run the tests with `pip install -r requirements-dev.txt && pytest -q`.
+
 ## Roadmap (contributions welcome)
 
 - [ ] Evaluate on a real dataset (for example human vs. LLM essays) instead of the 5 built-in samples
