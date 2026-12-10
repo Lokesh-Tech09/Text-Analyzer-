@@ -31,10 +31,10 @@ A high `d(x)` suggests the text is machine-generated.
 
 ```bash
 pip install -r requirements.txt
-python Mini_GPT.py
+python -m detector.detectgpt
 ```
 
-It runs on a laptop CPU (slowly) or a free Colab GPU (fast). To try larger models, change `SOURCE_MODEL_NAME` / `MASK_FILL_MODEL_NAME` at the top of `Mini_GPT.py` (for example `gpt2-medium`, `t5-base`).
+It runs on a laptop CPU (slowly) or a free Colab GPU (fast). To try larger models, change `SOURCE_MODEL_NAME` / `MASK_FILL_MODEL_NAME` at the top of `detector/detectgpt.py` (for example `gpt2-medium`, `t5-base`).
 
 ## Roadmap (contributions welcome)
 

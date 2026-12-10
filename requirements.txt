@@ -1,7 +1,9 @@
-torch
-transformers
-sentencepiece
-scikit-learn
-matplotlib
-numpy
-datasets
+# Runtime dependencies (pinned for reproducibility).
+# For a CPU-only torch: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+transformers==5.27.0
+sentencepiece==0.2.3
+scikit-learn==1.10.0
+matplotlib==3.11.2
+numpy==2.5.5
+datasets==5.2.0

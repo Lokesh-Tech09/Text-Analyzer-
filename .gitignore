@@ -11,3 +11,18 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Data and outputs (never commit raw datasets or large artifacts)
+data/raw/
+data/cache/
+*.jsonl
+*.parquet
+*.arrow
+*.csv
+*.tsv
+*.pt
+*.bin
+*.safetensors
+results/*
+!results/.gitkeep
+!results/*.md
